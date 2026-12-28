@@ -1,4 +1,6 @@
-# Put the website on Vercel
+# Put the website online with Vercel and Supabase
+
+Vercel runs the website and the admin. Supabase keeps the content, photos, blog articles, quote requests and admin accounts.
 
 The current website also runs on Vercel. These steps create a separate project, so the current website stays online until step 6.
 
@@ -8,7 +10,7 @@ The current website also runs on Vercel. These steps create a separate project, 
 |---|---|
 | Vercel account on the Pro plan | Vercel allows its free Hobby plan only for personal or non commercial use. Check the current price on vercel.com/pricing |
 | New project | Name it for example `everspark-website`. Do not reuse the old project or its settings |
-| New Postgres database | Neon, from the Storage tab of the project. Choose Frankfurt, which matches `vercel.json` |
+| New Supabase project | Choose Frankfurt, which matches `vercel.json`. Do not reuse a project from the old website or the ERP |
 | Access to the domain | Only for step 6 |
 
 ## 1. Create the project
@@ -19,19 +21,21 @@ This first version is only a test. It shows the starting content, and the admin 
 
 ## 2. Create the database
 
-In the new project on vercel.com, open Storage, create a Neon database in Frankfurt and connect it to the project.
+1. On supabase.com choose New project. Name it for example `everspark-website`.
+2. Let it generate the database password and save it in your password manager. A password with only letters and numbers avoids problems in step 3.
+3. Region: Central EU (Frankfurt).
+4. When the project is ready, press Connect at the top and copy the connection string for the **Transaction pooler**. It contains `pooler.supabase.com` and ends in `:6543/postgres`. The direct connection does not work from Vercel.
+5. Replace `[YOUR-PASSWORD]` in it with the password from point 2, without the brackets.
 
-- Connect it to Production only
-- Leave the custom name for the variables empty, so the setting is called `DATABASE_URL`
-- Leave token (OIDC) sign in off, because the website needs an address that includes the password
+You do not need to create any tables. The website does that itself and locks them, so Supabase's public API cannot read them.
 
 ## 3. Add the settings
 
-In Settings, Environment Variables, for Production:
+In the Vercel project, Settings, Environment Variables. Choose Production only, and mark the first two as sensitive:
 
 | Name | Value |
 |---|---|
-| `DATABASE_URL` | Added by Neon in step 2 |
+| `DATABASE_URL` | The full connection string from step 2 |
 | `SESSION_SECRET` | A new random value. Make one with the command below, and do not share it |
 | `NEXT_PUBLIC_SITE_URL` | `https://www.eversparktech.com` |
 
@@ -43,19 +47,17 @@ Open Deployments, then the menu beside the latest one, and choose Redeploy. The 
 
 ## 5. Create your admin account
 
-In a terminal, inside the website folder:
+1. In the website folder on your computer, make a file named `.env.live` with one line, using the same connection string:
 
-    vercel login
-    vercel link
+       DATABASE_URL=postgresql://...
 
-Choose your team and link to the project from step 1. Then:
+2. In a terminal inside that folder:
 
-    vercel env pull .env.vercel --environment=production
-    node --env-file=.env.vercel scripts/create-admin.ts
+       node --env-file=.env.live scripts/create-admin.ts
 
-The first line it prints must say "Saving to the database at" and a Neon address. If it says `DATABASE_URL` is empty, stop with Ctrl+C, copy the connection string from Neon into `.env.vercel` and run it again.
+   The first line it prints must say "Saving to the database at" and a Supabase address. If not, stop with Ctrl+C and check the file.
 
-Then delete `.env.vercel`. Do not name it `.env.local`, or the preview on your computer would change the live website.
+3. Delete `.env.live`. Do not name it `.env.local`, or the preview on your computer would change the live website.
 
 Check on the `vercel.app` address: sign in at `/admin`, upload a photo, change a text and see it on the site, and send a test quote request.
 
@@ -68,6 +70,6 @@ Keep the old project for a few weeks. Moving the domains back restores the old w
 ## Good to know
 
 - Photos uploaded in the admin can be up to 4 MB, which fits Vercel's limit of 4.5 MB per request
-- Photos and quote requests are stored in the database, so turn on its backups
+- Photos and quote requests are stored in the database. Supabase makes daily backups on its Pro plan, and may pause a Free plan project after a week with little activity. Use Pro once the website is live
 - Code changes pushed to the `main` branch on GitHub go live by themselves. Text and photos change in the admin and need no deploy
 - `vercel.json` sets the Frankfurt region. If you choose another place for the database, change it there too

@@ -30,8 +30,9 @@ const config: NextConfig = {
       r('/projects/Clara_plus_installation_yabdo_gojela', '/projects/yabdo-gojela'),
       r('/solutions/17754b58-432f-4480-8f80-5e0134375a17', '/energy'),
       r('/solutions/:path*', '/services'),
-      r('/blogs', '/news'),
-      r('/blogs/:path*', '/news'),
+      r('/blogs', '/blog'),
+      r('/blogs/:path*', '/blog'),
+      r('/news/:path*', '/blog/:path*'),
       r('/login', '/admin/login'),
     ]
   },

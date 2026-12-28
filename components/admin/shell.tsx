@@ -8,7 +8,7 @@ import { signOut } from '@/app/admin/actions'
 
 const groups: { title?: string; items: [string, string, Icon][] }[] = [
   { items: [['Overview', '/admin', House], ['Messages', '/admin/messages', EnvelopeSimple]] },
-  { title: 'Website content', items: [['Products', '/admin/products', Package], ['Services', '/admin/services', Wrench], ['Projects', '/admin/projects', Buildings], ['Coverage', '/admin/regions', MapPin], ['News', '/admin/posts', Newspaper], ['Partners', '/admin/partners', Handshake], ['Team', '/admin/team', UsersThree], ['Questions', '/admin/faqs', Question], ['Photos', '/admin/media', Images]] },
+  { title: 'Website content', items: [['Products', '/admin/products', Package], ['Services', '/admin/services', Wrench], ['Projects', '/admin/projects', Buildings], ['Coverage', '/admin/regions', MapPin], ['Blog', '/admin/posts', Newspaper], ['Partners', '/admin/partners', Handshake], ['Team', '/admin/team', UsersThree], ['Questions', '/admin/faqs', Question], ['Photos', '/admin/media', Images]] },
   { title: 'Setup', items: [['Site settings', '/admin/settings', GearSix], ['Accounts', '/admin/account', UserCircle]] },
 ]
 

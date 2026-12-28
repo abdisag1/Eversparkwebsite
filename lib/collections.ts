@@ -30,6 +30,7 @@ export type Collection = {
 }
 
 export const serviceIcons = ['Funnel', 'Drop', 'Flask', 'Sun', 'CreditCard', 'Broadcast', 'Wrench', 'Waves', 'Lightning', 'Code', 'Cpu']
+export const postTopics = ['Company news', 'Project stories', 'Water', 'Solar', 'Machine monitoring']
 const slug: Field = { name: 'slug', label: 'Web address', type: 'slug', help: 'Leave empty to create it from the title.' }
 const bodyHelp = 'Leave an empty line between paragraphs. Start a line with ## for a heading, or * for a bullet.'
 
@@ -93,15 +94,17 @@ export const collections: Collection[] = [
     ],
   },
   {
-    name: 'posts', label: 'News', singular: 'article', titleField: 'title', detail: 'date', image: 'image', publicPath: '/news',
-    description: 'Articles and updates. News appears in the site menu once you publish the first one.',
+    name: 'posts', label: 'Blog', singular: 'article', titleField: 'title', detail: 'date', image: 'image', publicPath: '/blog',
+    description: 'Articles for the blog, newest first. The latest three also appear on the home page.',
     fields: [
       { name: 'title', label: 'Title', type: 'text', required: true, max: 120 }, slug,
       { name: 'date', label: 'Date', type: 'date', required: true },
+      { name: 'topic', label: 'Topic', type: 'select', required: true, options: postTopics, help: 'Visitors can filter the blog by topic.' },
       { name: 'author', label: 'Author', type: 'text', max: 80 },
-      { name: 'summary', label: 'Summary', type: 'textarea', required: true, max: 260 },
-      { name: 'image', label: 'Photo', type: 'image' },
-      { name: 'body', label: 'Article', type: 'body', required: true, help: bodyHelp },
+      { name: 'summary', label: 'Summary', type: 'textarea', required: true, max: 260, help: 'One or two sentences for the blog list and search results.' },
+      { name: 'image', label: 'Main photo', type: 'image' },
+      { name: 'body', label: 'Article', type: 'body', required: true, help: `${bodyHelp} For bold, write **words**. For a link, write [words](https://example.com).` },
+      { name: 'gallery', label: 'More photos', type: 'gallery', help: 'Shown under the article.' },
     ],
   },
   {

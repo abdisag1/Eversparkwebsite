@@ -14,7 +14,7 @@
 7. Solar
 8. Remote monitoring, led by early warning for machines in medium and large factories, then solar and water
 9. After installation, four steps and company figures
-10. Projects, statement and coverage, partners, questions, final call to action
+10. Projects, statement and coverage, partners, the latest three blog articles, questions, final call to action
 
 ## How people are counted
 - Litres a day divided by 20 litres each, for drinking, cooking and hygiene, then rounded down. Visitors can switch to 5 litres, for drinking only. The rule is in `lib/ranges.ts`.

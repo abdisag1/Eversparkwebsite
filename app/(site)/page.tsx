@@ -6,6 +6,7 @@ import { ProjectCard } from '@/components/cards'
 import { Disinfect } from '@/components/disinfect'
 import { Finder } from '@/components/finder'
 import { Photo, ProductPhoto } from '@/components/photo'
+import { PostCard } from '@/components/post-card'
 import { Questions } from '@/components/questions'
 import { FinalCta, JsonLd } from '@/components/sections'
 import { Monitoring } from '@/components/monitoring'
@@ -14,7 +15,7 @@ import { Tagline } from '@/components/tagline'
 import { WaterProblem } from '@/components/water-problem'
 import { published, settings, siteUrl } from '@/lib/content'
 import { finderItems } from '@/lib/finder-items'
-import { monitorLink } from '@/lib/format'
+import { monitorLink, postCard } from '@/lib/format'
 import { models, number, ranges, reach, reachText, show } from '@/lib/ranges'
 
 export const metadata: Metadata = { alternates: { canonical: '/' } }
@@ -35,8 +36,8 @@ const steps = [
 ]
 
 export default async function Home() {
-  const [s, services, projects, partners, products, faqs, regions] = await Promise.all([
-    settings(), published('services'), published('projects'), published('partners'), published('products'), published('faqs'), published('regions'),
+  const [s, services, projects, partners, products, faqs, regions, posts] = await Promise.all([
+    settings(), published('services'), published('projects'), published('partners'), published('products'), published('faqs'), published('regions'), published('posts'),
   ])
   const text = Object.fromEntries(ranges.map((r) => [r.id, r]))
   const kits = products.filter((p) => p.doses?.length).map((p) => ({ slug: p.slug, title: p.title, image: p.image, bestFor: p.bestFor, doses: Object.fromEntries(p.doses!.map(([k, v]) => [k, number(v)])) }))
@@ -271,6 +272,15 @@ export default async function Home() {
           })}
         </ul>
       </section>
+      {posts.length > 0 && (
+        <section className="wrap pt-800 lg:pt-900">
+          <div className="flex flex-wrap items-end justify-between gap-200">
+            <h2 className="heading-3">From our blog</h2>
+            <Link href="/blog" className="body-2 link">All articles</Link>
+          </div>
+          <div className="mt-400 grid gap-x-300 gap-y-600 sm:grid-cols-2 lg:grid-cols-3">{posts.slice(0, 3).map((p) => <PostCard key={p.id} p={postCard(p)} />)}</div>
+        </section>
+      )}
       <Questions items={faqs.filter((f) => f.page !== 'Water disinfection page')} />
       <FinalCta s={s} title="Tell us how many people you need to reach" />
     </>

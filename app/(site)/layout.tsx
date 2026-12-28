@@ -9,9 +9,8 @@ import { published, settings } from '@/lib/content'
 export const revalidate = 600
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const [s, posts, services] = await Promise.all([settings(), published('posts'), published('services')])
-  const links: [string, string][] = [['Products', '/products'], ['Water', '/water'], ['Solar', '/energy'], ['Monitoring', '/services/monitoring'], ['Projects', '/projects'], ['About', '/about']]
-  if (posts.length) links.push(['News', '/news'])
+  const [s, services] = await Promise.all([settings(), published('services')])
+  const links: [string, string][] = [['Products', '/products'], ['Water', '/water'], ['Solar', '/energy'], ['Monitoring', '/services/monitoring'], ['Projects', '/projects'], ['Blog', '/blog'], ['About', '/about']]
   return (
     <>
       <a href="#main" className="btn btn-primary fixed top-100 left-100 z-[60] -translate-y-[80px] focus:translate-y-0">Skip to content</a>

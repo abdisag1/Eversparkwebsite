@@ -23,7 +23,9 @@ export class StorageError extends Error {}
 
 /* Postgres, used whenever DATABASE_URL is set. */
 function postgresStore(url: string): Store {
-  const sql = postgres(url, { max: 5, idle_timeout: 20, connect_timeout: 15, prepare: false, onnotice: () => {} })
+  // Supabase: passwords and content must travel encrypted, and its pooler takes one query at a time without prepared statements.
+  const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(new URL(url).hostname)
+  const sql = postgres(url, { ...(!local && { ssl: 'require' as const }), max: 5, max_pipeline: 1, idle_timeout: 20, connect_timeout: 15, prepare: false, onnotice: () => {} })
   let ready: Promise<void> | undefined
   const init = () =>
     (ready ??= (async () => {

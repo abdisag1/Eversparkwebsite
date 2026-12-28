@@ -34,7 +34,7 @@ Do not upload `node_modules`, `.next`, `.data` or `.env.local` from your compute
 
 ## Where things are
 
-- Text, photos, products, projects, news: the admin
+- Text, photos, products, projects, blog: the admin
 - Starting content, used only when the database is empty: `content/seed.ts`
 - Colours, font and text sizes: `app/globals.css`. To use Gilroy, add the licensed font files and change `--font-sans`
 - What each admin form contains: `lib/collections.ts`

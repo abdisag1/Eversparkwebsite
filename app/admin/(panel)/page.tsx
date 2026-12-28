@@ -17,7 +17,7 @@ export default async function Overview() {
   return (
     <>
       <Head title={`Hello, ${user.name.split(' ')[0]}`} text={unread ? `You have ${unread} unread ${unread === 1 ? 'message' : 'messages'}.` : 'You have read every message.'}>
-        <Link href="/admin/posts/new" className="btn btn-sm btn-quiet"><Plus size={16} aria-hidden />Write news</Link>
+        <Link href="/admin/posts/new" className="btn btn-sm btn-quiet"><Plus size={16} aria-hidden />Write an article</Link>
         <Link href="/admin/projects/new" className="btn btn-sm btn-primary"><Plus size={16} aria-hidden />Add a project</Link>
       </Head>
       {process.env.NODE_ENV === 'production' && !process.env.DATABASE_URL && (
