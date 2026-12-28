@@ -11,7 +11,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "admin:create": "node --env-file-if-exists=.env.local scripts/create-admin.ts"
+    "admin:create": "node --env-file-if-exists=.env.local scripts/create-admin.ts",
+    "admin:live": "node scripts/create-admin.ts --live"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.2",

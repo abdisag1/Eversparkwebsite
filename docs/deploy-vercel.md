@@ -47,17 +47,13 @@ Open Deployments, then the menu beside the latest one, and choose Redeploy. The 
 
 ## 5. Create your admin account
 
-1. In the website folder on your computer, make a file named `.env.live` with one line, using the same connection string:
+In a terminal inside the website folder on your computer:
 
-       DATABASE_URL=postgresql://...
+    npm run admin:live
 
-2. In a terminal inside that folder:
+Paste the connection string from step 2 when it asks. It stays hidden and is not stored. Then enter your email, name and a new password. It must end with "Done, and checked", and name a Supabase address.
 
-       node --env-file=.env.live scripts/create-admin.ts
-
-   The first line it prints must say "Saving to the database at" and a Supabase address. If not, stop with Ctrl+C and check the file.
-
-3. Delete `.env.live`. Do not name it `.env.local`, or the preview on your computer would change the live website.
+To set a new password later, run it again with the same email.
 
 Check on the `vercel.app` address: sign in at `/admin`, upload a photo, change a text and see it on the site, and send a test quote request.
 
