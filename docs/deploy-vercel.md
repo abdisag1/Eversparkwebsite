@@ -10,7 +10,7 @@ The current website also runs on Vercel. These steps create a separate project, 
 |---|---|
 | Vercel account on the Pro plan | Vercel allows its free Hobby plan only for personal or non commercial use. Check the current price on vercel.com/pricing |
 | New project | Name it for example `everspark-website`. Do not reuse the old project or its settings |
-| New Supabase project | Choose Frankfurt, which matches `vercel.json`. Do not reuse a project from the old website or the ERP |
+| New Supabase project | Choose Ireland, which matches `vercel.json`. Do not reuse a project from the old website or the ERP |
 | Access to the domain | Only for step 6 |
 
 ## 1. Create the project
@@ -23,7 +23,7 @@ This first version is only a test. It shows the starting content, and the admin 
 
 1. On supabase.com choose New project. Name it for example `everspark-website`.
 2. Let it generate the database password and save it in your password manager. A password with only letters and numbers avoids problems in step 3.
-3. Region: Central EU (Frankfurt).
+3. Region: West EU (Ireland), `eu-west-1`.
 4. When the project is ready, press Connect at the top and copy the connection string for the **Transaction pooler**. It contains `pooler.supabase.com` and ends in `:6543/postgres`. The direct connection does not work from Vercel.
 5. Replace `[YOUR-PASSWORD]` in it with the password from point 2, without the brackets.
 
@@ -72,4 +72,4 @@ Keep the old project for a few weeks. Moving the domains back restores the old w
 - Photos uploaded in the admin can be up to 4 MB, which fits Vercel's limit of 4.5 MB per request
 - Photos and quote requests are stored in the database. Supabase makes daily backups on its Pro plan, and may pause a Free plan project after a week with little activity. Use Pro once the website is live
 - Code changes pushed to the `main` branch on GitHub go live by themselves. Text and photos change in the admin and need no deploy
-- `vercel.json` sets the Frankfurt region. If you choose another place for the database, change it there too
+- `vercel.json` runs the website in Dublin, next to the database in Ireland. If you choose another place for the database, change it there too
