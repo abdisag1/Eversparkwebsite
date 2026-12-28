@@ -13,7 +13,7 @@ The current website also runs on Vercel. These steps create a separate project, 
 
 ## 1. Create the project
 
-On vercel.com choose Add New, Project, and import the new private GitHub repository. Do not choose the old `eversparkwebsite` repository. Leave the build settings as they are and press Deploy.
+On vercel.com choose Add New, Project, and import `abdisag1/Eversparkwebsite` from GitHub. The old repository has almost the same name but another owner, so check the owner first. Leave the build settings as they are and press Deploy.
 
 This first version is only a test. It shows the starting content, and the admin does not work until steps 2 to 4 are done.
 
