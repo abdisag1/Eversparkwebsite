@@ -1,0 +1,158 @@
+@import 'tailwindcss';
+
+/* Only the values in the design rules exist here. A class outside them simply does nothing. */
+@theme {
+  --font-*: initial;
+  --font-sans: 'Manrope Variable', 'Noto Sans Ethiopic', system-ui, sans-serif;
+
+  --spacing: initial;
+  --spacing-0: 0px;
+  --spacing-25: 2px;
+  --spacing-50: 4px;
+  --spacing-75: 8px;
+  --spacing-100: 12px;
+  --spacing-200: 16px;
+  --spacing-300: 24px;
+  --spacing-400: 32px;
+  --spacing-500: 40px;
+  --spacing-600: 48px;
+  --spacing-700: 64px;
+  --spacing-800: 80px;
+  --spacing-900: 96px;
+
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  --color-paper: #fffefc;
+  --color-mist: #f1f0f1;
+  --color-line: #d6dbd5;
+  --color-ink: #1b211f;
+  --color-soft: #4b5754;
+  --color-leaf: #134e4a;
+  --color-leaf-dark: #0d3a37;
+  --color-leaf-tint: #d6eae0;
+  --color-teal: #109589;
+  --color-teal-dark: #0b6f66;
+  --color-gold: #bfab30;
+  --color-gold-light: #d4c24a;
+  --color-gold-tint: #f6f0d2;
+  --color-earth: #522a28;
+  --color-earth-tint: #e8dcd8;
+  --color-danger: #9c2f26;
+
+  --ease-*: initial;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 300ms;
+}
+
+/* Text styles. Large headings step down on small screens, always to another step of the scale. */
+@utility heading-1 { @apply text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl; }
+@utility heading-2 { @apply text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl; }
+@utility heading-3 { @apply text-3xl font-semibold tracking-tight sm:text-4xl; }
+@utility heading-4 { @apply text-2xl font-semibold tracking-tight sm:text-3xl; }
+@utility heading-5 { @apply text-2xl font-semibold tracking-tight; }
+@utility heading-6 { @apply text-xl font-semibold; }
+@utility title-1 { @apply text-xl font-medium; }
+@utility title-2 { @apply text-lg font-medium; }
+@utility title-3 { @apply text-base font-medium; }
+@utility title-4 { @apply text-sm font-medium; }
+@utility body-1 { @apply text-base font-semibold; }
+@utility body-2 { @apply text-base font-medium; }
+@utility body-3 { @apply text-base font-normal; }
+@utility body-4 { @apply text-sm font-semibold; }
+@utility body-5 { @apply text-sm font-medium; }
+@utility body-6 { @apply text-sm font-normal; }
+@utility button-md { @apply text-base font-semibold; }
+@utility button-sm { @apply text-sm font-semibold; }
+@utility caption-1 { @apply text-sm font-medium; }
+@utility caption-2 { @apply text-sm font-normal; }
+@utility caption-3 { @apply text-xs font-semibold; }
+@utility caption-4 { @apply text-xs font-medium; }
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper text-ink body-3 antialiased; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; }
+  button, [role='button'], summary, select, label[for] { cursor: pointer; }
+  :disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-teal); outline-offset: 2px; }
+  ::selection { background: var(--color-leaf); color: white; }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: 16px; }
+  @media (min-width: 640px) { .wrap { padding-inline: 32px; } }
+
+  .btn { @apply button-md inline-flex items-center justify-center gap-75 rounded-lg px-100 py-75 whitespace-nowrap transition-[background-color,color,scale] duration-300; }
+  .btn:active:not(:disabled) { scale: 0.98; }
+  .btn:disabled, .btn[aria-disabled='true'] { opacity: 0.55; }
+  .btn-primary { @apply bg-leaf text-white; &:hover:not(:disabled) { @apply bg-leaf-dark; } }
+  .btn-gold { @apply bg-gold text-ink; &:hover:not(:disabled) { @apply bg-gold-light; } }
+  .btn-quiet { @apply border border-line bg-white text-ink; &:hover:not(:disabled) { @apply bg-mist; } }
+  .btn-onleaf { @apply border border-white/35 text-white; &:hover { @apply bg-white/10; } }
+  .btn-danger { @apply border border-line bg-white text-danger; &:hover:not(:disabled) { @apply bg-earth-tint; } }
+  .btn-sm { @apply button-sm; }
+  .on-leaf :focus-visible { outline-color: var(--color-gold); }
+
+  .link { @apply underline decoration-line underline-offset-4 transition-colors; &:hover { @apply decoration-teal text-leaf; } }
+
+  .field { @apply body-3 w-full rounded-lg border border-line bg-white px-100 py-75 text-ink transition-colors; }
+  .field:hover { border-color: #9fb0ab; }
+  .field:focus { outline: 2px solid var(--color-teal); outline-offset: 0; border-color: transparent; }
+  .field[aria-invalid='true'] { border-color: var(--color-danger); }
+  .field::placeholder { color: #6f7b78; }
+
+  .hero-title { background-image: linear-gradient(to right, #000000, #666666); background-clip: text; color: transparent; }
+
+  .prose-es > * + * { margin-top: 16px; }
+  .prose-es > h2 { @apply heading-5; margin-top: 40px; }
+  .prose-es > h2:first-child { margin-top: 0; }
+  .prose-es ul { list-style: disc; padding-left: 24px; }
+
+  .skeleton { @apply bg-mist; animation: breathe 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate; }
+}
+@keyframes breathe { to { opacity: 0.45; } }
+
+/* Scroll reveals. The js class is set before first paint, so content is never hidden without JavaScript. */
+.js [data-reveal] { opacity: 0; transform: translateY(32px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
+.js [data-reveal][data-shown] { opacity: 1; transform: none; }
+
+/* Mobile menu */
+.menu-panel { opacity: 0; visibility: hidden; transition: opacity 500ms var(--ease-out), visibility 0s 500ms; }
+.menu-panel[data-open='true'] { opacity: 1; visibility: visible; transition: opacity 500ms var(--ease-out); }
+.menu-panel li { opacity: 0; transform: translateY(24px); }
+.menu-panel[data-open='true'] li { opacity: 1; transform: none; transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out); transition-delay: min(calc(var(--i) * 60ms), 400ms); }
+.burger span { position: absolute; left: 10px; width: 20px; height: 2px; background: currentColor; transition: transform 500ms var(--ease-out); }
+.burger span:first-child { transform: translateY(-3px); }
+.burger span:last-child { transform: translateY(3px); }
+.burger[aria-expanded='true'] span:first-child { transform: rotate(45deg); }
+.burger[aria-expanded='true'] span:last-child { transform: rotate(-45deg); }
+
+/* Questions */
+details summary::-webkit-details-marker { display: none; }
+details summary { list-style: none; }
+details .plus { transition: transform 500ms var(--ease-out); }
+details[open] .plus { transform: rotate(45deg); }
+
+/* Results rise into place after the visitor changes a choice, never on first load */
+[data-moved] .rise { animation: rise 500ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 50ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+.scroll-row { scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; }
+.scroll-row > * { scroll-snap-align: start; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js [data-reveal], .menu-panel li { transform: none !important; }
+  .btn:active { scale: 1; }
+  .skeleton, [data-moved] .rise { animation: none; }
+  .burger span, details .plus { transition: none; }
+}
+
+/* Full width halves whose text lines up with .wrap */
+@media (min-width: 1024px) {
+  .bleed-left { padding-left: max(32px, calc((100vw - 1280px) / 2 + 32px)); }
+  .bleed-right { padding-right: max(32px, calc((100vw - 1280px) / 2 + 32px)); }
+}
