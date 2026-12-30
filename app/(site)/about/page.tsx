@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Photo } from '@/components/photo'
 import { FinalCta, PageHead } from '@/components/sections'
-import { published, settings } from '@/lib/content'
+import { ABOUT_IMAGE, published, settings } from '@/lib/content'
 
 export const metadata: Metadata = { title: 'About us', description: 'A team of Ethiopian engineers in Hawassa who install, monitor and maintain clean water and solar energy systems.', alternates: { canonical: '/about' } }
 
@@ -20,7 +20,7 @@ export default async function About() {
     <>
       <PageHead title="Good technology fails without people nearby who can fix it" text="Ever Spark Technologies was founded in Hawassa in 2024 to be those people." />
       <section className="wrap grid gap-500 pb-800 lg:grid-cols-12">
-        <div className="relative aspect-[4/3] bg-mist lg:col-span-7"><Photo src="/images/health-team.jpg" alt="The Ever Spark team with health facility staff after commissioning" sizes="(min-width: 1024px) 720px, 100vw" eager /></div>
+        <div className="relative aspect-[4/3] bg-mist lg:col-span-7"><Photo src={s.aboutImage} alt={s.aboutImage === ABOUT_IMAGE ? 'The Ever Spark team with health facility staff after commissioning' : 'Ever Spark Technologies at work'} sizes="(min-width: 1024px) 720px, 100vw" eager /></div>
         <div className="flex flex-col justify-end gap-200 text-soft lg:col-span-5">
           <h2 className="heading-4 text-ink">Why we started</h2>
           <p>Our founders worked alongside international firms and saw the same thing happen again and again. Excellent water and energy equipment reached Ethiopia, then stopped working because nobody close by could install it well or repair it.</p>

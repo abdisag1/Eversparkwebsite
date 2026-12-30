@@ -15,6 +15,7 @@ export const seed: Record<string, Row[]> = {
     heroText: 'We supply, install and monitor disinfection, water treatment, water ATMs and solar systems, for one family or a whole town.',
     heroEnergyImage: img('gojam-solar'),
     heroImage: img('woman-tap'),
+    aboutImage: img('health-team'),
     heroImages: ['woman-tap', 'gojam-solar', 'moyale-kiosk', 'clara-commissioning', 'training-salt'].map(img),
     tagline: 'Technology only works when it is supported by local hands. Ours are based in Hawassa, and we stay after the installation is done.',
     stats: [['35', 'sites completed across Ethiopia and beyond'], ['17', 'systems commissioned for hospitals and health centers in 2025'], ['2024', 'founded in Hawassa by young Ethiopian engineers']],

@@ -148,6 +148,9 @@ export const settingsGroups: { title: string; fields: Field[] }[] = [
     { name: 'heroImage', label: 'Water photo', type: 'image', required: true, help: 'Shown at the top of the water page.' },
     { name: 'tagline', label: 'Large statement', type: 'textarea', required: true, max: 220 },
   ] },
+  { title: 'About page', fields: [
+    { name: 'aboutImage', label: 'Photo beside “Why we started”', type: 'image', required: true, help: 'Wide photos work best.' },
+  ] },
   { title: 'Company figures', fields: [
     { name: 'stats', label: 'Figures', type: 'pairs', help: 'The number on the left, what it counts on the right. Shown under the main heading.' },
   ] },
